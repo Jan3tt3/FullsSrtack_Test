@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<h2>Productos</h2>
+
+<ul>
+    {% for producto in productos %}
+        <li>
+            {{ producto.nombre }} - ${{ producto.precio }}
+            <a href="{% url 'add_to_cart' producto.id %}">
+                Agregar al carrito
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h3>Carrito</h3>
+
+<ul>
+    {% for item in carrito %}
+        <li>{{ item.nombre }} - ${{ item.precio }}</li>
+    {% empty %}
+        <li>No hay productos en el carrito</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'show_cart' %}">Ver carrito completo</a>
+
+{% endblock %}
